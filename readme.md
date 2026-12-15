@@ -8,7 +8,7 @@
 
 This addon for [Tales of Maj'Eyal](https://te4.org/) adds leprechauns as a new race. They are especially lucky and cunning magical halflings.
 
-Stat modifiers: -3 Strength, +3 Magic, +3 Cunning, and +10 Luck
+Stat modifiers: -3 Strength, +1 Constitution, +3 Magic, +3 Cunning, and +10 Luck
 
 ## Racial talent tree
 
@@ -19,6 +19,7 @@ Stat modifiers: -3 Strength, +3 Magic, +3 Cunning, and +10 Luck
 
 ## Changelog
 
-- v1.0.0 Initial release
-- v1.0.1 Playtest balance tweaks. Flipped crit chance and defense on Luck of the Leprechaun. Nerfed healing on Too Clever.
+- v1.0.3 Updated for ToME 1.7.6. Pot o' Gold now really adds to saves; before, it only showed the bonus in its tooltip. Fixed the birth description, which named the halfling's Luck of the Little Folk.
 - v1.0.2 Remove the exp penalty because they are not OP.
+- v1.0.1 Playtest balance tweaks. Flipped crit chance and defense on Luck of the Leprechaun. Nerfed healing on Too Clever.
+- v1.0.0 Initial release

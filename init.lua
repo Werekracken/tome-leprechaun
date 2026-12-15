@@ -1,8 +1,8 @@
 long_name = "Race: Leprechaun"
 short_name = "leprechaun"
 for_module = "tome"
-version = {1,7,4}
-addon_version = {1,0,2}
+version = {1,7,6}
+addon_version = {1,0,3}
 weight = 2000
 author = {"Werekracken"}
 tags = {"Race", "race", "Leprechaun", "leprechaun"}
@@ -10,7 +10,7 @@ homepage = "https://te4.org/user/102798/addons"
 description = [[
 Adds leprechauns as a new race. They are especially lucky and cunning magical halflings.
 
-Stat modifiers: -3 Strength, +3 Magic, +3 Cunning, and +10 Luck
+Stat modifiers: -3 Strength, +1 Constitution, +3 Magic, +3 Cunning, and +10 Luck
 
 Racial talent tree:
 Luck of the Leprechaun - Activate to increase your critical strike chance, defense, and defense against projectiles for a limited time.
@@ -21,9 +21,10 @@ Too Clever by Half - Activate to remove detrimental effects and heal yourself.
 https://github.com/Werekracken/tome-leprechaun
 
 Changelog
-- v1.0.0 Initial release
-- v1.0.1 Playtest balance tweaks. Flipped crit chance and defense on Luck of the Leprechaun. Nerfed healing on Too Clever.
+- v1.0.3 Updated for ToME 1.7.6. Pot o' Gold now really adds to saves; before, it only showed the bonus in its tooltip. Fixed the birth description, which named the halfling's Luck of the Little Folk.
 - v1.0.2 Remove the exp penalty because they are not OP.
+- v1.0.1 Playtest balance tweaks. Flipped crit chance and defense on Luck of the Leprechaun. Nerfed healing on Too Clever.
+- v1.0.0 Initial release
 ]]
 overload = true
 superload = true
