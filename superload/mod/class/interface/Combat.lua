@@ -1,7 +1,5 @@
 -- Race: Leprechaun
--- Adds Pot o' Gold's bonus to Physical, Spell and Mental saves. The game only
--- adds a gold-based bonus for the Dwarf's Power is Money talent, so this adds
--- the same kind of bonus for Pot o' Gold before calling the game's own code.
+-- Adds Pot o' Gold's bonus to Physical, Spell and Mental saves.
 
 local _M = loadPrevious(...)
 
