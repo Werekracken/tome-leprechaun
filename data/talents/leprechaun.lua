@@ -24,7 +24,7 @@ newTalent{
 	getParams = function(self, t)
 		return {
 			def = self:combatStatScale("cun", 15, 60, 0.75),
-			crit = self:combatTalentScale(t, 5, 20),
+			crit = self:combatStatScale("cun", 15, 60, 0.75),
 			}
 	end,
 	tactical = { ATTACK = 2 },
@@ -35,7 +35,7 @@ newTalent{
 	info = function(self, t)
 		local params = t.getParams(self, t)
 		return ([[Call upon the luck and cunning of leprechauns to increase your critical strike chance by %d%%, and your defense and defense against projectiles by %d for 5 turns.
-		The defense bonus will increase with your Cunning.]]):
+		The bonuses will increase with your Cunning.]]):
 		tformat(params.crit, params.def)
 	end,
 }
