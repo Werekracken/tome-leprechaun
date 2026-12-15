@@ -1,22 +1,22 @@
 newTalentType{ type="race/leprechaun", name = _t("leprechaun", "talent type"), generic = true, description = _t"The various racial bonuses a character can have." }
 
-racial_req1 = {
+local racial_req1 = {
 	level = function(level) return 0 + (level-1)  end,
 }
-racial_req2 = {
+local racial_req2 = {
 	level = function(level) return 8 + (level-1)  end,
 }
-racial_req3 = {
+local racial_req3 = {
 	level = function(level) return 16 + (level-1)  end,
 }
-racial_req4 = {
+local racial_req4 = {
 	level = function(level) return 24 + (level-1)  end,
 }
 
 newTalent{
 	name = "Luck of the Leprechaun", short_name = "WK_LEPRECHAUN_LUCK",
 	type = {"race/leprechaun", 1},
-    image = "talents/wk_leprechaun_luck.png",
+	image = "talents/wk_leprechaun_luck.png",
 	require = racial_req1,
 	points = 5,
 	no_energy = true,
@@ -24,8 +24,7 @@ newTalent{
 	getParams = function(self, t)
 		return {
 			def = self:combatStatScale("cun", 15, 60, 0.75),
-			--save = self:combatStatScale("cun", 15, 60, 0.75),
-			crit = self:combatTalentScale(t, 5, 20),
+			crit = self:combatStatScale("cun", 15, 60, 0.75),
 			}
 	end,
 	tactical = { ATTACK = 2 },
@@ -36,7 +35,7 @@ newTalent{
 	info = function(self, t)
 		local params = t.getParams(self, t)
 		return ([[Call upon the luck and cunning of leprechauns to increase your critical strike chance by %d%%, and your defense and defense against projectiles by %d for 5 turns.
-		The defense bonus will increase with your Cunning.]]):
+		The bonuses will increase with your Cunning.]]):
 		tformat(params.crit, params.def)
 	end,
 }
@@ -44,13 +43,13 @@ newTalent{
 newTalent{
 	name = "Pot o' Gold", short_name = "WK_LEPRECHAUN_GOLD",
 	type = {"race/leprechaun", 2},
-    image = "talents/wk_leprechaun_gold.png",
+	image = "talents/wk_leprechaun_gold.png",
 	require = racial_req2,
 	points = 5,
 	mode = "passive",
 	getMaxSaves = function(self, t) return self:combatTalentScale(t, 8, 50) end,
 	getGold = function(self, t) return self:combatTalentLimit(t, 40, 85, 60, false, 1.0) end, -- Limit > 40
-	-- called by _M:combatPhysicalResist, _M:combatSpellResist, _M:combatMentalResist in mod.class.interface.Combat.lua
+	-- added to saves by superload/mod/class/interface/Combat.lua
 	getSaves = function(self, t)
 		return util.bound(self.money / t.getGold(self, t), 0, t.getMaxSaves(self, t))
 	end,
@@ -65,7 +64,7 @@ newTalent{
 newTalent{
 	name = "Lucky by Design", short_name = "WK_LEPRECHAUN_DESIGN",
 	type = {"race/leprechaun", 3},
-    image = "talents/wk_leprechaun_design.png",
+	image = "talents/wk_leprechaun_design.png",
 	require = racial_req3,
 	points = 5,
 	mode = "passive",
@@ -76,7 +75,7 @@ newTalent{
 		self:talentTemporaryValue(p, "confusion_immune", t.getImmune(self, t))
 		self:talentTemporaryValue(p, "inscriptions_stat_multiplier", t.getMult(self, t))
 	end,
-    on_learn = function(self, t)
+	on_learn = function(self, t)
 		if self:getTalentLevelRaw(t) == 5 then self.max_inscriptions = self.max_inscriptions + 1 end
 	end,
 	on_unlearn = function(self, t)
@@ -93,7 +92,7 @@ newTalent{
 newTalent{
 	name = "Too Clever by Half", short_name = "WK_LEPRECHAUN_CLEVER",
 	type = {"race/leprechaun", 4},
-    image = "talents/wk_leprechaun_clever.png",
+	image = "talents/wk_leprechaun_clever.png",
 	require = racial_req4,
 	points = 5,
 	no_energy = true,
