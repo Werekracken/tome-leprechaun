@@ -26,6 +26,6 @@ Changelog
 - v1.0.2 Remove the exp penalty because they are not OP.
 ]]
 overload = true
-superload = false
+superload = true
 hooks = true
 data = true

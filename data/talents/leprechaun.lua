@@ -50,7 +50,7 @@ newTalent{
 	mode = "passive",
 	getMaxSaves = function(self, t) return self:combatTalentScale(t, 8, 50) end,
 	getGold = function(self, t) return self:combatTalentLimit(t, 40, 85, 60, false, 1.0) end, -- Limit > 40
-	-- called by _M:combatPhysicalResist, _M:combatSpellResist, _M:combatMentalResist in mod.class.interface.Combat.lua
+	-- added to saves by superload/mod/class/interface/Combat.lua
 	getSaves = function(self, t)
 		return util.bound(self.money / t.getGold(self, t), 0, t.getMaxSaves(self, t))
 	end,
