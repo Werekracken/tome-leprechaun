@@ -15,29 +15,30 @@ function tests.test_actors_still_get_the_saves_the_addon_changes()
 	end
 	local parents = assert(gamecode.tome("mod/class/Actor.lua"):match("class%.inherit(%b())"),
 		"Actor.lua no longer uses class.inherit")
-	lu.assertStrContains(parents, "mod.class.interface.Combat")
+	gamecode.assertHas(parents, "mod.class.interface.Combat", "what Actor.lua inherits")
 end
 
 function tests.test_the_addon_loads_after_the_halflings_it_builds_on()
 	gamecode.need()
 	local load = gamecode.tome("mod/load.lua")
-	local births = load:find('Birther:loadDefinition("/data/birth/descriptors.lua")', 1, true)
-	local hook = load:find('class:triggerHook{"ToME:load"', 1, true)
-	lu.assertNotNil(births)
-	lu.assertNotNil(hook)
-	lu.assertTrue(births < hook)
+	local births = 'Birther:loadDefinition("/data/birth/descriptors.lua")'
+	local hook = 'class:triggerHook{"ToME:load"'
+	gamecode.assertHas(load, births, "load.lua")
+	gamecode.assertHas(load, hook, "load.lua")
+	lu.assertTrue(load:find(births, 1, true) < load:find(hook, 1, true), "ToME now loads addons before its halflings")
 end
 
 function tests.test_the_names_the_addon_uses_exist()
 	gamecode.need()
 	-- Lucky by Design's confusion resistance: ToME turns each status type into <type>_immune.
 	local actor = gamecode.tome("mod/class/Actor.lua")
-	lu.assertStrContains(assert(actor:match("\n_M%.StatusTypes = (%b{})")), "confusion=true")
-	lu.assertStrContains(actor, '_M.StatusTypes[what] = what .. "_immune"')
+	local statuses = assert(actor:match("\n_M%.StatusTypes = (%b{})"), "Actor.lua no longer defines StatusTypes")
+	gamecode.assertHas(statuses, "confusion=true", "StatusTypes in Actor.lua")
+	gamecode.assertHas(actor, '_M.StatusTypes[what] = what .. "_immune"', "Actor.lua")
 	-- Too Clever by Half's healing effect, which ToME's own talents also use.
 	local talents = gamecode.tome("data/talents")
-	lu.assertStrContains(talents, 'Particles.new("shader_shield_temp", 1, {toback=true')
-	lu.assertStrContains(talents, 'img="healgreen"')
+	gamecode.assertHas(talents, 'Particles.new("shader_shield_temp", 1, {toback=true', "data/talents")
+	gamecode.assertHas(talents, 'img="healgreen"', "data/talents")
 end
 
 return tests

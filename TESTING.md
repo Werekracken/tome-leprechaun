@@ -54,6 +54,8 @@ If the imitation goes stale, the two disagree. `tests/cases/game_assumptions.lua
 
 **Read the game's files, don't start the game.** ToME's archives (`.team`, `.teae`, `.teaac`) are zip files. `tests/support/gamecode.lua` reads single files from them with Windows' own `tar`, and can compile individual ToME functions to run in a test. No game code is copied into this repo.
 
+**Fail quickly, and say what broke.** ToME's files are large, and LuaUnit's own text checks, such as `assertStrContains`, put the whole text in the message and can take minutes to report it, which looks like a hang. Checks on ToME's text use `gamecode.assertHas` instead, which names only what is missing.
+
 ## Decisions
 
 | Decision | Why |
@@ -66,7 +68,7 @@ If the imitation goes stale, the two disagree. `tests/cases/game_assumptions.lua
 
 ## Adding a test
 
-1. Add a test to `tests/cases/leprechaun_behavior.lua`, and it runs in both suites. For something ToME's files must contain, add to `tests/cases/game_assumptions.lua`. Put a new test file in `tests/cases`, say at the top which suites it runs in, and add it to them in `tests/run.lua`.
+1. Add a test to `tests/cases/leprechaun_behavior.lua`, and it runs in both suites. For something ToME's files must contain, add to `tests/cases/game_assumptions.lua`, using `gamecode.assertHas`. Put a new test file in `tests/cases`, say at the top which suites it runs in, and add it to them in `tests/run.lua`.
 2. If it needs a new stub, keep it to a few lines, and add ToME's real function to `real`.
 3. **Break the addon on purpose and check that the test fails.** For a bug fix, check that it fails without the fix.
 
