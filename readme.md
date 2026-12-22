@@ -2,6 +2,7 @@
 
 - [Leprechauns](#leprechauns)
   - [Racial talent tree](#racial-talent-tree)
+  - [Testing](#testing)
   - [Changelog](#changelog)
 
 ---
@@ -16,6 +17,10 @@ Stat modifiers: -3 Strength, +1 Constitution, +3 Magic, +3 Cunning, and +10 Luck
 - Pot o' Gold - Passively increase Physical, Mental and Spell Saves based on the amount of gold you possess.
 - Lucky by Design - Passively increase confusion resistance and improves the contribution of primary stats on infusions and runes. At level 5 you are instantly granted a new inscription slot without needing to spend a category point.
 - Too Clever by Half - Activate to remove detrimental effects and heal yourself.
+
+## Testing
+
+See [TESTING.md](TESTING.md) for how the addon is tested and how to run the checks.
 
 ## Changelog
 
