@@ -24,6 +24,7 @@ See [TESTING.md](TESTING.md) for how the addon is tested and how to run the chec
 
 ## Changelog
 
+- v1.0.4 Luck of the Leprechaun now gives less defense against projectiles than before, matching its tooltip. Its defense bonus was being counted twice against them.
 - v1.0.3 Updated for ToME 1.7.6. Pot o' Gold now really adds to saves; before, it only showed the bonus in its tooltip. Fixed the birth description, which named the halfling's Luck of the Little Folk. Luck of the Leprechaun's critical strike chance now increases with Cunning instead of talent level.
 - v1.0.2 Remove the exp penalty because they are not OP.
 - v1.0.1 Playtest balance tweaks. Flipped crit chance and defense on Luck of the Leprechaun. Nerfed healing on Too Clever.
