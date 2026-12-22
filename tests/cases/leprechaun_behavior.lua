@@ -77,6 +77,8 @@ return function(newWorld)
 			local gain = actor[name](actor) - before[name]
 			if i <= 3 then lu.assertAlmostEquals(gain, promised.crit, 1e-9, name) else lu.assertTrue(gain > 0, name) end
 		end
+		-- ToME already counts defense against projectiles, so a separate bonus would count twice.
+		lu.assertEquals(actor:combatDefenseRanged() - before.combatDefenseRanged, actor:combatDefense() - before.combatDefense)
 		local eff = actor:hasEffect(actor.EFF_WK_LEPRECHAUN_LUCK)
 		lu.assertIsString(world.Effects.tempeffect_def[actor.EFF_WK_LEPRECHAUN_LUCK].long_desc(actor, eff))
 
