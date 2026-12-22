@@ -6,6 +6,7 @@ max_line_length = false
 exclude_files = {
   ".luarocks",
   ".install",
+  "tests/vendor",
 }
 
 -- Talent, effect and hook callbacks get arguments fixed by the game (self, t,
@@ -14,7 +15,7 @@ unused_args = false
 
 -- Extensions provided by the T-Engine4 environment.
 read_globals = {
-  table = { fields = { "clone" } },
+  table = { fields = { "clone", "merge" } },
   "_t", "util", "rng", "core", "game", "engine",
 }
 
