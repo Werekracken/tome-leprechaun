@@ -2,7 +2,7 @@ long_name = "Race: Leprechaun"
 short_name = "leprechaun"
 for_module = "tome"
 version = {1,7,6}
-addon_version = {1,0,3}
+addon_version = {1,0,4}
 weight = 2000
 author = {"Werekracken"}
 tags = {"Race", "race", "Leprechaun", "leprechaun"}
@@ -21,6 +21,7 @@ Too Clever by Half - Activate to remove detrimental effects and heal yourself.
 https://github.com/Werekracken/tome-leprechaun
 
 Changelog
+- v1.0.4 Luck of the Leprechaun now gives less defense against projectiles than before, matching its tooltip. Its defense bonus was being counted twice against them.
 - v1.0.3 Updated for ToME 1.7.6. Pot o' Gold now really adds to saves; before, it only showed the bonus in its tooltip. Fixed the birth description, which named the halfling's Luck of the Little Folk. Luck of the Leprechaun's critical strike chance now increases with Cunning instead of talent level.
 - v1.0.2 Remove the exp penalty because they are not OP.
 - v1.0.1 Playtest balance tweaks. Flipped crit chance and defense on Luck of the Leprechaun. Nerfed healing on Too Clever.
