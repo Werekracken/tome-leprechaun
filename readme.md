@@ -3,6 +3,8 @@
 - [Leprechauns](#leprechauns)
   - [Racial talent tree](#racial-talent-tree)
   - [Testing](#testing)
+  - [AI disclosure](#ai-disclosure)
+  - [License](#license)
   - [Changelog](#changelog)
 
 ---
@@ -21,6 +23,14 @@ Stat modifiers: -3 Strength, +1 Constitution, +3 Magic, +3 Cunning, and +10 Luck
 ## Testing
 
 See [TESTING.md](TESTING.md) for how the addon is tested and how to run the checks.
+
+## AI disclosure
+
+Sometimes AI assistance is used for code and documentation, but not for art or audio.
+
+## License
+
+The code is licensed under the [GNU GPL v3](LICENSE), the same license as ToME's.
 
 ## Changelog
 
